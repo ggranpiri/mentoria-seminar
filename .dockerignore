@@ -1,0 +1,4 @@
+*
+!mentoria_api/
+!mentoria_api/*.py
+mentoria_api/__pycache__/
