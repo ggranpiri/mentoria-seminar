@@ -222,7 +222,6 @@ class Parser:
                 "mover", self.row("END_VECTOR") + "<mo>→</mo>", accent="true"
             )
         elif part in {"SYSTEM", "UNION"}:
-            end = "END_SYSTEM" if part == "SYSTEM" else "END_UNION"
             rows, row = [], []
             while self.peek() not in {"END_SYSTEM", "END_UNION"}:
                 if self.peek() is None:
@@ -254,7 +253,7 @@ class Parser:
                 base = self.atom(postfix=False)
                 result = element("msub", result + base)
         elif part in {"(", "[", "{"}:
-            close = {"(": ")", "[": "]", "{": "}"}[part]
+            {"(": ")", "[": "]", "{": "}"}[part]
             contents = []
             while self.peek() not in {")", "]", "}"}:
                 if self.peek() is None:

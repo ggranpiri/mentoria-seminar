@@ -2,3 +2,12 @@
 !mentoria_api/
 !mentoria_api/*.py
 mentoria_api/__pycache__/
+!requirements.txt
+!web/
+!web/*.vue
+!web/*.js
+!web/*.html
+!web/package*.json
+web/node_modules/
+web/dist/
+web/.env*
