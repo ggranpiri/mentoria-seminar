@@ -57,7 +57,7 @@ jobs:
             --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE:$GITHUB_SHA" .
           docker run -d --name calls -p 127.0.0.1:8000:8000 "$IMAGE:$GITHUB_SHA"
           trap 'docker rm -f calls' EXIT
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/ | grep -F 'Видеозвонки'
+          curl --retry 8 --retry-all-errors --max-time 5 --retry-delay 1 -fsS http://127.0.0.1:8000/ | grep -F 'Видеозвонки'
           docker run --rm "$IMAGE:$GITHUB_SHA" python -m mentoria_api "x в квадрате плюс 1" | grep -F '<msup><mi>x</mi><mn>2</mn></msup>'
       - name: Save tested image
         if: github.event_name == 'push'
